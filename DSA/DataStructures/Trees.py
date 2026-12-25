@@ -82,7 +82,7 @@ class BinarySearchTree:
         self.__r_insert(self.root, value)
 
 
-    #Relies on Pythons Garbage Collection
+    #rBST Relies a lot on Pythons Garbage Collection
     def __delete_node(self, current_node, value):
         if current_node is None:
             return None
@@ -105,3 +105,16 @@ class BinarySearchTree:
 
     def delete_node(self, value):
         self.root = self.__delete_node(self.root, value)
+
+
+    def __sorted_list_to_bst(self, nums, left, right):
+        if left > right:
+            return None
+        mid = (left + right) // 2
+        current = Node(nums[mid])
+        current.left = self.__sorted_list_to_bst(nums, left, mid - 1)
+        current.right = self.__sorted_list_to_bst(nums, mid + 1, right)
+        return current
+
+    def sorted_list_to_bst(self, nums):
+        self.root = self.__sorted_list_to_bst(nums, 0, len(nums) - 1)
