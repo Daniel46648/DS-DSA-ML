@@ -161,3 +161,18 @@ class BinarySearchTree:
 
     def is_balanced(self):
         return self.__balanced_height(self.root) != -1
+
+    def __height(self, current_node):
+        if current_node is None:
+            return 0
+        r = self.__height(current_node.right)
+        l = self.__height(current_node.left)
+
+        # keep track of the current longest
+        self.longest = max(l + r, self.longest)
+        return 1 + max(l, r)
+
+    def diameter(self):
+        self.longest = 0
+        self.__height(self.root)
+        return self.longest
