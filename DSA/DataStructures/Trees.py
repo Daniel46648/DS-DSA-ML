@@ -118,3 +118,46 @@ class BinarySearchTree:
 
     def sorted_list_to_bst(self, nums):
         self.root = self.__sorted_list_to_bst(nums, 0, len(nums) - 1)
+
+    #storing is the way to go
+    def __invert_tree(self, node):
+        if node is None:
+            return None
+        temp = node.left
+        node.left = self.__invert_tree(node.right)
+        node.right = self.__invert_tree(temp)
+        return node
+
+    def invert(self):
+        self.root = self.__invert_tree(self.root)
+
+    def __max_depth(self, current_node):
+        if current_node is None:
+            return 0
+        max_left = self.__max_depth(current_node.left)
+        max_right = self.__max_depth(current_node.right)
+        return 1 + max(max_left, max_right)
+
+    def max_depth(self):
+        return self.__max_depth(self.root)
+
+    def __balanced_height(self, current_node):
+        if current_node is None:
+            return 0
+
+        #upward immediately if left subtree is unbalanced
+        height_left = self.__balanced_height(current_node.left)
+        if height_left == -1:
+            return -1
+
+        #upward immediately if right subtree is unbalanced
+        height_right = self.__balanced_height(current_node.right)
+        if height_right == -1:
+            return -1
+
+        if height_left - height_right > 1 or height_right - height_left > 1:
+            return -1
+        return 1 + max(height_left, height_right)
+
+    def is_balanced(self):
+        return self.__balanced_height(self.root) != -1
