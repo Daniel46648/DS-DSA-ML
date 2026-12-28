@@ -176,3 +176,18 @@ class BinarySearchTree:
         self.longest = 0
         self.__height(self.root)
         return self.longest
+
+    #Comparision before variables
+    def __range_sum(self, current_node, low, high):
+        if current_node is None:
+            return 0
+        if current_node.value < low:
+            return self.__range_sum(currrent_node.right, low, high)
+        if currrent_node.value > high:
+            return self.__range_sum(current_node.left, low, high)
+        sumleft = self.__range_sum(current_node.left, low, high)
+        sumright = self.__range_sum(current_node.right, low, high)
+        return current_node.value + sumright + sumleft
+
+        def range_sum(self, low, high):
+            return self.__range_sum(self.root, low, high)
