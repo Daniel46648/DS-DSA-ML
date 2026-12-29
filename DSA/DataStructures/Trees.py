@@ -191,3 +191,5 @@ class BinarySearchTree:
 
         def range_sum(self, low, high):
             return self.__range_sum(self.root, low, high)
+
+#Tree Traversel BFS and DFS
