@@ -276,6 +276,20 @@ class BinarySearchTree:
             return None
         return results[k - 1]
 
+    def right_side_view(self):
+        result = []
+
+        def dfs(node, level):
+            if not node:
+                return
+            if level == len(result):
+                result.append(node.value)
+            dfs(node.right, level + 1)
+            dfs(node.left, level + 1)
+
+        dfs(self.root, 0)
+        return result
+
 
 
 
