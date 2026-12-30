@@ -249,5 +249,34 @@ class BinarySearchTree:
         return results
 
 
+    def is_valid_bst(self):
+        values = self.dfs_in_order()
+        for i in range(1, len(values)):
+            if values[i] <= values[i - 1]:
+                return False
+        return True
+
+    #Checking outside helper method, 0-based indexing, edge cases
+    def kth_smallest(self, k):
+        if self.root is None:
+            return None
+        results = []
+
+        def traverse(current_node):
+            if current_node.left is not None:
+                traverse(current_node.left)
+            results.append(current_node.value)
+            if current_node.right is not None:
+                traverse(current_node.right)
+
+        traverse(self.root)
+        if k < 1:
+            return None
+        if k > len(results):
+            return None
+        return results[k - 1]
+
+
+
 
 
