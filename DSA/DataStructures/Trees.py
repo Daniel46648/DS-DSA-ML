@@ -278,17 +278,18 @@ class BinarySearchTree:
 
     def right_side_view(self):
         result = []
-
-        def dfs(node, level):
-            if not node:
-                return
-            if level == len(result):
-                result.append(node.value)
-            dfs(node.right, level + 1)
-            dfs(node.left, level + 1)
-
-        dfs(self.root, 0)
+        def dfs_pre_order(current_node, level):
+            if current_node is None:
+                return None
+            if level > len(result):
+                result.append(current_node.value)
+            if current_node.right is not None:
+                dfs_pre_order(current_node.right, level + 1)
+            if current_node.left is not None:
+                dfs_pre_order(current_node.left, level + 1)
+        dfs_pre_order(self.root, 1)
         return result
+
 
 
 
