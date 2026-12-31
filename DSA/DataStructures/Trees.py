@@ -290,3 +290,37 @@ class BinarySearchTree:
                 dfs_pre_order(current_node.left, level + 1)
         dfs_pre_order(self.root, 1)
         return result
+
+    #float("inf")
+    #O(N) space, suboptimal
+    def min_difference(self):
+        smallestdiff = float("inf")
+        nums = self.dfs_in_order()
+        for i in range(1, len(nums)):
+            if nums[i] - nums[i - 1] < smallestdiff:
+                smallestdiff = nums[i] - nums[i - 1]
+        return smallestdiff
+
+    #O(1) space, optimal approach
+    def min_diff(self):
+        smallest = float("inf")
+        prev = None
+
+        def dfs_i_o(current_node):
+            nonlocal smallest, prev
+            if current_node is None:
+                return
+
+            #go to the complete left
+            dfs_i_o(current_node.left)
+
+            if prev is not None:
+                diff = current_node.value - prev
+                if diff < smallest:
+                    smallest = diff
+            prev = current_node.value
+
+            #go to the complete right
+            dfs_i_o(current_node.right)
+        dfs_i_o(self.root)
+        return smallest
