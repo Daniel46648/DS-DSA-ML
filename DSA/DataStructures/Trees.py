@@ -194,7 +194,7 @@ class BinarySearchTree:
 
 #Tree Traversel BFS and DFS
 
-    #BFS
+    #BFS (Queue)
     def BFS(self):
         current_node = self.root
         queue = []
@@ -210,7 +210,7 @@ class BinarySearchTree:
                 queue.append(current_node.right)
         return results
 
-    #DFS
+    #DFS (Stack, Recursion)
 
     #PreOrder
     def dfs_pre_order(self):
@@ -276,6 +276,7 @@ class BinarySearchTree:
             return None
         return results[k - 1]
 
+    #important is the traversion order
     def right_side_view(self):
         result = []
         def dfs_pre_order(current_node, level):
@@ -289,9 +290,3 @@ class BinarySearchTree:
                 dfs_pre_order(current_node.left, level + 1)
         dfs_pre_order(self.root, 1)
         return result
-
-
-
-
-
-
